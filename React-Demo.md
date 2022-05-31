@@ -27,3 +27,27 @@ Stateful 컴포넌트라고도 한다. state 기능, 라이프 사이클 이용 
 Stateless 컴포넌트라고도 한다. 선언에 용이하고, 비교적 메모리 자원을 적게 활용한다. State를 직접 조작할 수 없어 setter를 사용해야 한다.
 단순하게 데이터를 받아 UI에 뿌려주는데에 사용하면 좋다.
 
+## index.js 파일 살펴보기
+```javascript
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+* `<App />`는 사용자 정의 태그이다. 이 태그는 `import App from './App';`를 참고하고, App.js의 태그들이 실제 구현되는 내용이다.
+
+## 배포
+### `npm start`로 실행 시 용량이 꽤 크다.
+이유 : `create-react-app`의 개발환경에 필요한 요소들이 포함되어 크기가 크게 측정된다. 
+따라서 배포하는 경우에는 `npm run build`를 활용해서 build 폴더에 만들고, 이 내용들을 배포하는 것이다.
+build 폴더 내부에는 실제 동작에 불필요한 정보 (경고, 에러, 보안문제)를 제거한 내용만 포함한다.
+`npx serve -s build`로 실행시켜 1회성 웹서버로 동작시킬 수 있다.
