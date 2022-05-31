@@ -114,3 +114,50 @@ class App extends Component {
     }
 }
 ```
+
+## Component split
+한 js 파일에 들어있는 컴포넌트들을 외부로 분리하고, import 형태로 가져올 수 있다.
+
+> App.js
+```javascript
+import React, {Component} from "react";
+import './App.css';
+import TOC from "./component/TOC";
+import Content from "./component/Content";
+import Subject from "./component/Subject";
+
+class App extends Component {
+    render() {
+        return (
+            <div className="App">
+                <Subject title="WEB" sub="word wide web!"></Subject>
+                <Subject title="React" sub="For UI"></Subject>
+                <TOC/>
+                <Content title="HTML" desc = "HTML is HyperText Markup Language."></Content>
+            </div>
+        );
+    }
+}
+
+export default App;
+```
+
+> Subject
+```javascript
+//componenet를 만드는 코드
+import React, {Component} from "react";
+
+class Subject extends Component {
+    render() {
+        return (
+            <header>
+                <h1>{this.props.title}</h1>
+                {this.props.sub}
+            </header>
+        );
+    }
+}
+export default Subject;
+```
+
+**export는 외부 파일에서 이 파일을 사용할 수 있도록 명시하는 역할을 한다.**
