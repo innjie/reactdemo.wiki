@@ -51,3 +51,39 @@ root.render(
 따라서 배포하는 경우에는 `npm run build`를 활용해서 build 폴더에 만들고, 이 내용들을 배포하는 것이다.
 build 폴더 내부에는 실제 동작에 불필요한 정보 (경고, 에러, 보안문제)를 제거한 내용만 포함한다.
 `npx serve -s build`로 실행시켜 1회성 웹서버로 동작시킬 수 있다.
+
+
+***
+
+## 컴포넌트 작성
+**Component 작성 시 최상위 태그는 한개만 가능하다!! 여러개 작성을 해도 IDE에서 도달할 수 없다는 오류를 반환하기 때문에 잘 확인하자.**
+> App.js
+```javascript
+import React, {Component} from "react";
+import './App.css';
+
+//componenet를 만드는 코드
+class Subject extends Component {
+    render() {
+        return (
+            <header>
+                <h1>WEB</h1>
+                word wide web!
+            </header>
+        );
+    }
+}
+
+class App extends Component {
+    render() {
+        return (
+            <div className="App">
+                <Subject/>
+            </div>
+        );
+    }
+}
+
+export default App;
+```
+
