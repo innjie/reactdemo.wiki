@@ -87,3 +87,30 @@ class App extends Component {
 export default App;
 ```
 
+## Props
+html 태그에 사용자 정의 속성값을 주고 props를 활용하여 값을 주입시키는 방법이다.
+
+```javascript
+class Subject extends Component {
+    render() {
+        return (
+            <header>
+                <h1>{this.props.title}</h1>
+                {this.props.sub}
+            </header>
+        );
+    }
+}
+
+class App extends Component {
+    render() {
+        return (
+            <div className="App">
+                <Subject title="WEB" sub="word wide web!"></Subject>
+                <NSubject/>
+                <ASubject/>
+            </div>
+        );
+    }
+}
+```
