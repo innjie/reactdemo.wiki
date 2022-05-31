@@ -162,9 +162,31 @@ export default Subject;
 
 **export는 외부 파일에서 이 파일을 사용할 수 있도록 명시하는 역할을 한다.**
 
-** State
+## State
 > state란?
 props에 따라 내부 구현에 필요한 데이터들. 컴포넌트를 조작하는데 필요하며, 사용자는 알 수 없고 내부적으로 사용되는 데이터다.
 prop에 따라 구현하는 state는 철저하게 분리되어야 한다. (좋은 부품의 핵심)
+**props와 state가 변경되면 화면이 다시 그려진다.**
 
+## Key
+> Warning: Each child in a list should have a unique "key" prop.
+리스트에 키가 없어서 발생하는 문제. 다음과 같이 key 값을 설정하여 해결한다.
+
+```javascript 
+lists.push(<li key={data[i].id}><a href = {"/content/" + data[i].id}>{data[i].title}</a></li>);
+```
+
+## event
+기본적으로 리액트는 함수 실행을 할 때 첫번째 파라미터를 이벤트 객체로 하기로 약속되어 있다.
+그래서 이벤트 핸들링 시 함수의 첫번째 객체를 활용하여 조작하면 된다.
+
+```javascript
+                <header>
+                    <h1><a href="/" onClick={function(e) {
+                        console.log(e);
+                        e.preventDefault();
+                    }}>{this.state.subject.title}</a></h1>
+                    {this.state.subject.sub}
+                </header>
+```
 
