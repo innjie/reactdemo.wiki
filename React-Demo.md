@@ -11,7 +11,7 @@
 # 1. Development Environment
 ## 디렉토리
 >public
-index.html이 있는 위치. html 파일에서 `<div id = "root"></div>` 부분에 컴포넌트가 들어가야 한다.
+index.html이 있는 위치. html 파일에서 `<div id = "root"></div>` 부분에 컴포넌트가 들어가야 한다. <br/>
 컴포넌트 파일은 src 내 파일을 수정해서 작동시킨다.
 
 >src
@@ -24,7 +24,7 @@ js 파일이 있는 위치. 컴포넌트 구성 파일이 존재한다.
 Stateful 컴포넌트라고도 한다. state 기능, 라이프 사이클 이용 가능. 구현 시 render 함수가 필요하다.
 
 ### 함수형 컴포넌트
-Stateless 컴포넌트라고도 한다. 선언에 용이하고, 비교적 메모리 자원을 적게 활용한다. State를 직접 조작할 수 없어 setter를 사용해야 한다.
+Stateless 컴포넌트라고도 한다. 선언에 용이하고, 비교적 메모리 자원을 적게 활용한다. State를 직접 조작할 수 없어 setter를 사용해야 한다. <br/>
 단순하게 데이터를 받아 UI에 뿌려주는데에 사용하면 좋다.
 
 ## index.js 파일 살펴보기
@@ -47,9 +47,9 @@ root.render(
 
 ## 배포
 ### `npm start`로 실행 시 용량이 꽤 크다.
-이유 : `create-react-app`의 개발환경에 필요한 요소들이 포함되어 크기가 크게 측정된다. 
-따라서 배포하는 경우에는 `npm run build`를 활용해서 build 폴더에 만들고, 이 내용들을 배포하는 것이다.
-build 폴더 내부에는 실제 동작에 불필요한 정보 (경고, 에러, 보안문제)를 제거한 내용만 포함한다.
+이유 : `create-react-app`의 개발환경에 필요한 요소들이 포함되어 크기가 크게 측정된다.  <br/>
+따라서 배포하는 경우에는 `npm run build`를 활용해서 build 폴더에 만들고, 이 내용들을 배포하는 것이다. <br/>
+build 폴더 내부에는 실제 동작에 불필요한 정보 (경고, 에러, 보안문제)를 제거한 내용만 포함한다. <br/>
 `npx serve -s build`로 실행시켜 1회성 웹서버로 동작시킬 수 있다.
 
 
@@ -164,8 +164,8 @@ export default Subject;
 
 ## State
 > state란?
-props에 따라 내부 구현에 필요한 데이터들. 컴포넌트를 조작하는데 필요하며, 사용자는 알 수 없고 내부적으로 사용되는 데이터다.
-prop에 따라 구현하는 state는 철저하게 분리되어야 한다. (좋은 부품의 핵심)
+props에 따라 내부 구현에 필요한 데이터들. 컴포넌트를 조작하는데 필요하며, 사용자는 알 수 없고 내부적으로 사용되는 데이터다. <br/>
+prop에 따라 구현하는 state는 철저하게 분리되어야 한다. (좋은 부품의 핵심) <br/>
 **props와 state가 변경되면 화면이 다시 그려진다.**
 
 ## Key
@@ -177,7 +177,7 @@ lists.push(<li key={data[i].id}><a href = {"/content/" + data[i].id}>{data[i].ti
 ```
 
 ## event
-기본적으로 리액트는 함수 실행을 할 때 첫번째 파라미터를 이벤트 객체로 하기로 약속되어 있다.
+기본적으로 리액트는 함수 실행을 할 때 첫번째 파라미터를 이벤트 객체로 하기로 약속되어 있다. <br/>
 그래서 이벤트 핸들링 시 함수의 첫번째 객체를 활용하여 조작하면 된다.
 
 ```javascript
@@ -189,4 +189,46 @@ lists.push(<li key={data[i].id}><a href = {"/content/" + data[i].id}>{data[i].ti
                     {this.state.subject.sub}
                 </header>
 ```
+
+### bind
+
+강제로 객체를 주입하는 메소드.
+이벤트 함수의 this는 아무 값도 가리키고 있지 않다. (컴포넌트가 아님 -> state undefined 오류 발생)<br/>
+-> bind를 사용하여 this가 컴포넌트임을 가리킨다.
+
+```javascript
+            <div className="App">
+                {/*<Subject title={this.state.subject.title} sub={this.state.subject.sub}></Subject>
+                <Subject title="React" sub="For UI"></Subject>*/}
+                <header>
+                    <h1><a href="/" onClick={function(e) {
+                        console.log(e);
+                        e.preventDefault();
+                        // this.state.mode = 'welcome';
+                        this.setState({
+                            mode : 'welcome'
+                        }); //bind : 객체를 강제로 넣는 메소드
+                    }.bind(this)}>{this.state.subject.title}</a></h1>
+                    {this.state.subject.sub}
+                </header>
+                <TOC data={this.state.contents}></TOC>
+                <Content title={_title} desc={_desc}></Content>
+            </div>
+```
+
+### setState
+
+컴포넌트 생성 전에는 직접적으로 state의 값들을 수정해도 된다. <br/>
+하지만 이미 만들어진 컴포넌트에 대해서 동적으로 수정할 때는 불가능하다. <br/>
+이미 만들어진 컴포넌트의 값을 직접 바꾸면 리액트에서 알 수 있는 방법이 없어 렌더링을 할 수 없다. <br/>
+
+```javascript
+this.setState({
+  mode : 'welcome'
+});
+```
+### 이벤트 함수의 동작
+
+* 컴포넌트에 사용자 정의 이벤트 함수를 정의한다.
+* 이벤트 발생 시 props로 전달된 이벤트 함수가 호출된다.
 
