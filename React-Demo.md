@@ -232,3 +232,36 @@ this.setState({
 * 컴포넌트에 사용자 정의 이벤트 함수를 정의한다.
 * 이벤트 발생 시 props로 전달된 이벤트 함수가 호출된다.
 
+## CRUD
+
+### Create
+
+```javascript
+import React, {Component} from "react";
+
+class CreateContent extends Component {
+    render() {
+        return (
+            <article>
+                <h2>Create</h2>
+                <form action = "/create_process" method = "post"
+                onSubmit={function(e){
+                    e.preventDefault();
+                    alert("Submit");
+                }.bind(this)}>
+                    <p><input type = "text" name = "title" placeholder="title"/> </p>
+                    <p>
+                        <textarea name="desc" placeholder="description"></textarea>
+                    </p>
+                    <p>
+                        <input type="submit"></input>
+                    </p>
+                </form>
+            </article>
+        );
+    }
+}
+export default CreateContent;
+```
+form 태그는 리액트가 아니더라도 웹 위에서 동작하는 태그. <br/>
+그래서 submit버튼을 누르면 자동으로 동작하도록 설계되어 있는데, form 태그의 onSubmit을 제한해서 페이지 이동을 막을 수 있다.
