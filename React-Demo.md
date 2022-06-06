@@ -265,3 +265,48 @@ export default CreateContent;
 ```
 form 태그는 리액트가 아니더라도 웹 위에서 동작하는 태그. <br/>
 그래서 submit버튼을 누르면 자동으로 동작하도록 설계되어 있는데, form 태그의 onSubmit을 제한해서 페이지 이동을 막을 수 있다.
+
+#### 데이터 변경
+
+```javascript
+_article = <CreateContent onSubmit={function (_title, _desc) {
+                this.max_content_id = this.max_content_id + 1;
+                this.state.contents.push(
+                    {id: this.max_content_id, title: _title, desc: _desc}
+                );
+                this.setState({
+                    contents: this.state.contents
+                });
+                //add content to this.state.contents
+
+                console.log(_title, _desc);
+            }.bind(this)}></CreateContent>
+```
+
+state의 데이터를 직접 변경할 수 없으므로, 오리지널 데이터를 생성하고
+기존 state에 세팅된 데이터를 변경함으로써 데이터 교환 및 create 작업을 완료한다.
+
+
+```javascript
+var _contents = this.state.contents.concat({
+                    id : this.max_content_id,
+                    title : _title,
+                    desc : _desc
+                });
+```
+기존 배열에 추가하는 방식이다. <br/>
+새 배열 객체를 만들고, 기존 데이터에 새 데이터를 넣어서 변수에 넣는 방법이다. <br/>
+성능 퍼포먼스 개선에도 훨씬 효과적이다. <br/>
+
+### shouldComponenetUpdate
+클릭 이벤트에 따라 관련되지 않은 컴포넌트도 계속 렌더링을 하고 있다. <br/>
+큰 프로그램에서 중요한 이슈가 될 수 있다. 성능 향상을 위해서 `render()`의 실행여부를 결정하는 함수를 사용한다. <br/>
+
+```javascript
+shouldComponentUpdate() {
+        console.log('TOC shouldComponentUpdate')
+        return false;
+    }
+```
+
+부모 컴포넌트가 변경되어도 자식 컴포넌트의 `render()`가 호출되지 않는다. 
