@@ -310,3 +310,15 @@ shouldComponentUpdate() {
 ```
 
 부모 컴포넌트가 변경되어도 자식 컴포넌트의 `render()`가 호출되지 않는다. 
+
+### Immutable
+javascript에서 배열을 조작할 때, push와 concat의 방법을 사용할 수 있다.
+
+>push
+원본이 변경됨
+
+>concat
+복사본이 변경됨
+
+immutable을 사용하면, 불변 속성을 갖는 유사 객체를 제어할 수 있다. <br/>
+immutable은 원본 객체의 복사본을 바꾼 결과를 return한다.
