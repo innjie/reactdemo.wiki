@@ -322,3 +322,32 @@ javascript에서 배열을 조작할 때, push와 concat의 방법을 사용할 
 
 immutable을 사용하면, 불변 속성을 갖는 유사 객체를 제어할 수 있다. <br/>
 immutable은 원본 객체의 복사본을 바꾼 결과를 return한다.
+
+### Update
+
+`onChange`를 사용해서 변경값을 실시간으로 받아온다.
+
+```javacript 
+<input
+    type = "text"
+    name = "title"
+    placeholder="title"
+    value = {this.state.title}
+    onChange={this.inputFormHandler.bind(this)}
+></input>
+```
+
+#### javascript :: []
+
+최신 javascript 문법으로, []가 있다.
+
+```javascript
+    inputFormHandler(e) {
+        this.setState({
+            [e.target.name] : e.target.value
+        });
+    }
+```
+[] 안의 값을 가져와 세팅해준다. </br>
+이렇게 사용해서 같은 동작을 하는 다른 id값을 갖는 요소의 코드 중복을 해결할 수 있다.
+
