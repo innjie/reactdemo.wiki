@@ -1,6 +1,6 @@
 # 0.Start
 
-2022.05.30 ~
+2022.05.30 ~ 2022.06.08
 
 리액트 기초 강의
 [Lecture Link](https://www.inflearn.com/course/react-%EC%83%9D%ED%99%9C%EC%BD%94%EB%94%A9/dashboard)
