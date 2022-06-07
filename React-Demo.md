@@ -119,6 +119,7 @@ class App extends Component {
 한 js 파일에 들어있는 컴포넌트들을 외부로 분리하고, import 형태로 가져올 수 있다.
 
 > App.js
+
 ```javascript
 import React, {Component} from "react";
 import './App.css';
@@ -143,6 +144,7 @@ export default App;
 ```
 
 > Subject
+
 ```javascript
 //componenet를 만드는 코드
 import React, {Component} from "react";
@@ -323,6 +325,20 @@ javascript에서 배열을 조작할 때, push와 concat의 방법을 사용할 
 immutable을 사용하면, 불변 속성을 갖는 유사 객체를 제어할 수 있다. <br/>
 immutable은 원본 객체의 복사본을 바꾼 결과를 return한다.
 
+변하면 안되는 객체를 변경하면 여러 이슈가 생길 수 있다. 그래서 객체를 immutable하게 다루기 위한 라이브러리가 제공된다. 
+>immutable.js 
+배열과 객체의 대체재로 사용할 수 있다. 원본을 변경하지 않고, 복제된 원본을 변경한 새 객체를 return한다.
+
+```javascript
+<script src = "immutable.min.js"></script>
+<script>
+    var map1 = Immutable.Map({a : 1, b : 2, c : 3});
+    var map2 = map1.set('b', 50);
+    map1.get('b'); // 2
+    map2.get('b'); // 50
+</script>
+```
+
 ### Update
 
 `onChange`를 사용해서 변경값을 실시간으로 받아온다.
@@ -351,3 +367,62 @@ immutable은 원본 객체의 복사본을 바꾼 결과를 return한다.
 [] 안의 값을 가져와 세팅해준다. </br>
 이렇게 사용해서 같은 동작을 하는 다른 id값을 갖는 요소의 코드 중복을 해결할 수 있다.
 
+
+### Delete
+
+DB를 사용하지 않으므로 `Arrays.splice`를 사용하여 삭제해준다. <br/>
+
+#### splice
+i번째 원소부터 몇개를 삭제할 지 지정할 수 있다.
+예제에 사용된 `_contents.splice(i, 1);`의 경우에는 _contents의 i번째를 삭제하는 코드이다.
+
+```javascript
+<Control onChangeMode={function (_mode) {
+    if (_mode === 'delete') {
+        if (window.confirm('delete')) {
+            var i = 0;
+            while (i < this.state.contents.length) {
+                var _contents = Array.from(this.state.contents);
+                if (_contents[i].id === this.state.selected_content_id) {
+                    //i 부터 1개 삭제
+                    _contents.splice(i, 1);
+                    break;
+                }
+                i = i + 1;
+            }
+            this.setState({
+                mode: 'welcome',
+                contents: _contents
+            })
+            alert("deleted");
+        }
+    } else {
+        this.setState({
+            mode: _mode
+        });
+    }
+
+
+}.bind(this)}></Control>
+```
+
+### Router
+웹 애플리케이션은 한개의 URL로 모든 페이지를 다루고 있다. 페이지 전환 시 네트워크를 로드하지 않는 것은 장점이지만 URL만으로 페이지를 찾아올 수 없다.Router를 사용하면 URL에 따라 컴포넌트를 호출할 수 있다. (UI 제공) npm을 통해 설치하는 플러그인이다.
+
+### create-react-app
+`npm run eject` 을 실행하면 react에 숨겨진 설정들을 변경할 수 있다.
+하지만 eject를 실행하면 실행 전으로 돌아갈 수 없으니 주의한다.
+
+### Redux
+컴포넌트 수의 증가에 따라 컴포넌트를 다루기가 까다로워진다.
+부모 -> 자식은 props, 자식 -> 부모는 event를 호출하고 있다. 
+
+**Redux**는 중앙에 데이터 저장소를 만들고, 모든 컴포넌트는 중앙 저장소에 직접 연결된다. 저장소에 저장된 데이터가 변경되면 관련된 모든 컴포넌트가 변경되어 다시 저장된다. 
+
+### React server side rendering
+서버쪽에서 웹 어플리케이션을 만들고, 클라이언트로 완성된 HTML을 보내서 구동할 수 있다.
+초기 구동시간을 단축할 수 있고, javascript의 로딩이 필요없는 구현이 가능하다. 검색엔진들이 HTML 태그를 읽을 수 있기 때문에 웹 페이지 분석에 친화적인 기술이다. 
+
+### React Native
+IOS, Android에서도 동작할 수 있는 애플리케이션 개발이 가능하다.
+한개의 앱을 다양한 환경에서 동작할 수 있는 하이브리드 기술이다.
